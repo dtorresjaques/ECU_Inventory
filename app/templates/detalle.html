@@ -1,0 +1,165 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<h1>Detalles de la Computadora</h1>
+
+<hr>
+
+<div class="card bg-dark text-white">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                {% if computadora.foto %}
+
+                <img
+                    src="{{ computadora.foto }}"
+                    class="img-fluid rounded">
+
+                {% else %}
+
+                <img
+                    src="https://placehold.co/500x400?text=Sin+Foto"
+                    class="img-fluid rounded">
+
+                {% endif %}
+
+            </div>
+
+            <div class="col-md-8">
+
+                <h3>{{ computadora.numero_parte }}</h3>
+
+                <hr>
+
+                <p><strong>Marca:</strong> {{ computadora.marca }}</p>
+
+                <p><strong>Modelo:</strong> {{ computadora.modelo }}</p>
+
+                <p><strong>Año:</strong> {{ computadora.anio }}</p>
+
+                <p><strong>Motor:</strong> {{ computadora.motor }}</p>
+
+                <p><strong>Precio de Venta:</strong> ${{ "{:,.0f}".format(computadora.precio_venta) }}</p>
+
+                <p><strong>Estado:</strong> {{ computadora.estado }}</p>
+
+                <p><strong>Observaciones:</strong></p>
+
+                <div class="border rounded p-3 mb-4">
+
+                    {{ computadora.observaciones }}
+
+                </div>
+
+                <hr>
+
+                <h4 class="text-white mb-3">
+                    <i class="bi bi-car-front-fill me-2"></i>
+                    Compatibilidades
+                </h4>
+
+                {% if compatibilidades %}
+
+                <div class="table-responsive mb-4">
+
+                    <table class="table table-dark table-striped">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Año</th>
+                                <th>Motor</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for c in compatibilidades %}
+
+                            <tr>
+
+                                <td>{{ c.marca }}</td>
+                                <td>{{ c.modelo }}</td>
+                                <td>{{ c.anio }}</td>
+                                <td>{{ c.motor }}</td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% else %}
+
+                <div class="alert alert-secondary">
+
+                    Esta computadora no tiene compatibilidades registradas.
+
+                </div>
+
+                {% endif %}
+
+
+                {% if computadora.estado == "En Stock" %}
+
+                    <a
+                        href="/vender/{{ computadora.id }}"
+                        class="btn btn-success"
+                        onclick="return confirm('¿Deseas marcar esta computadora como vendida?')">
+
+                        🛒 Marcar como Vendida
+
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="/deshacer_venta/{{ computadora.id }}"
+                        class="btn btn-warning"
+                        onclick="return confirm('¿Deseas regresar esta computadora al inventario?')">
+
+                        ↩ Regresar a Inventario
+
+                    </a>
+
+                {% endif %}
+
+                    <a
+                        href="/editar/{{ computadora.id }}"
+                        class="btn btn-primary">
+
+                        ✏️ Editar
+
+                    </a>
+
+                <a
+                    href="/inventario"
+                    class="btn btn-outline-light">
+
+                    ← Volver
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

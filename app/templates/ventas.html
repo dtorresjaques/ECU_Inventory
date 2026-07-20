@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<h1>Ventas</h1>
+
+<div class="mb-3">
+    <input
+        type="text"
+        id="buscar"
+        class="form-control"
+        placeholder="🔍 Buscar por número de parte, marca o modelo...">
+</div>
+
+<table class="table table-dark table-striped table-hover">
+
+    <thead>
+        <tr>
+            <th>Número de Parte</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Año</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+
+    <tbody id="tablaVentas">
+
+    {% for computadora in computadoras %}
+
+    <tr class="fila-computadora" data-id="{{ computadora.id }}">
+
+        <td>{{ computadora.numero_parte }}</td>
+        <td>{{ computadora.marca }}</td>
+        <td>{{ computadora.modelo }}</td>
+        <td>{{ computadora.anio }}</td>
+        <td>
+            <span class="badge bg-danger">
+                Vendida
+            </span>
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+<script>
+
+const buscar = document.getElementById("buscar");
+
+buscar.addEventListener("keyup", function () {
+
+    let filtro = buscar.value.toLowerCase();
+
+    let filas = document.querySelectorAll("#tablaVentas tr");
+
+    filas.forEach(fila => {
+
+        let texto = fila.textContent.toLowerCase();
+
+        fila.style.display = texto.includes(filtro) ? "" : "none";
+
+    });
+
+});
+
+document.querySelectorAll(".fila-computadora").forEach(fila => {
+
+    fila.addEventListener("click", function(){
+
+        window.location.href = "/computadora/" + fila.dataset.id;
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

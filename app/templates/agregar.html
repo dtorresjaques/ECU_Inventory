@@ -1,0 +1,474 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<div class="container">
+    <div class="card bg-dark text-white shadow-lg border-0">
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-plus-circle-fill fs-1 text-success me-3"></i>
+                <div>
+                    <h1 class="fw-bold mb-0">Agregar Computadora</h1>
+                    <p class="text-secondary mb-0">
+                        Registra una nueva computadora automotriz.
+                    </p>
+                </div>
+            </div>
+
+            <hr class="mb-4">
+
+            <form action="/agregar" method="post" enctype="multipart/form-data">
+
+                <h4 class="fw-bold mb-4">
+                    <i class="bi bi-pc-display-horizontal me-2"></i>
+                    Información General
+                </h4>
+
+                <div class="row">
+
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label">Número de Parte</label>
+                        <input type="text" name="numero_parte" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Precio de Venta</label>
+                        <input type="number" step="0.01" name="precio_venta" class="form-control">
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Marca</label>
+                        <input type="text" id="marcaPrincipal"name="marca" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Modelo</label>
+                        <input type="text" name="modelo" class="form-control" required>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Año</label>
+                        <input type="number" id="anioPrincipal"name="anio" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Motor</label>
+                        <input type="text" id="motorPrincipal" name="motor" class="form-control">
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Tipo de Computadora</label>
+
+                        <select name="tipo" class="form-select">
+                            <option value="Motor">🚗 Motor (ECM / ECU)</option>
+                            <option value="Transmisión">⚙️ Transmisión (TCM)</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Foto de la Computadora</label>
+                    <input type="file" name="foto" class="form-control" accept="image/*">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Observaciones</label>
+                    <textarea name="observaciones" rows="4" class="form-control"></textarea>
+                </div>
+
+                <!-- =============================== -->
+                <!-- COMPATIBILIDADES -->
+                <!-- =============================== -->
+
+                <div class="card border-secondary bg-secondary bg-opacity-10 mb-4">
+
+                    <div class="card-header d-flex justify-content-between align-items-center">
+
+                        <h4 class="mb-0 text-white">
+                            <i class="bi bi-car-front-fill me-2"></i>
+                            Compatibilidades
+                        </h4>
+
+                        <button
+                            type="button"
+                            class="btn btn-success"
+                            id="btnAgregarCompatibilidad">
+
+                            <i class="bi bi-plus-circle"></i>
+                            Agregar Compatibilidad
+
+                        </button>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div id="formCompatibilidad"></div>
+
+                            <div class="table-responsive mt-3">
+
+                                <table class="table table-dark table-striped align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Marca</th>
+                                            <th>Modelo</th>
+                                            <th>Año</th>
+                                            <th>Motor</th>
+                                            <th width="140">Acciones</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="tablaCompatibilidades">
+
+                                        <tr id="filaVacia">
+
+                                            <td colspan="5" class="text-center text-secondary">
+                                
+                                            No se han agregado compatibilidades.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                            
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="inputsCompatibilidades"></div>
+
+                <hr class="my-5">
+
+                <div class="d-flex justify-content-end gap-3">
+
+                    <a href="/inventario" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-arrow-left"></i>
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-success btn-lg px-5">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Guardar Computadora
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+<script>
+
+let compatibilidades = [];
+
+const btnAgregar = document.getElementById("btnAgregarCompatibilidad");
+
+btnAgregar.addEventListener("click", mostrarFormulario);
+
+function mostrarFormulario(){
+
+    const marca = document.getElementById("marcaPrincipal").value;
+    const anio = document.getElementById("anioPrincipal").value;
+    const motor = document.getElementById("motorPrincipal").value;
+
+    document.getElementById("formCompatibilidad").innerHTML = `
+
+        <div class="card bg-dark border-success mb-3">
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-3">
+
+                        <label>Marca</label>
+
+                        <input
+                            id="cMarca"
+                            class="form-control"
+                            value="${marca}">
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label>Modelo</label>
+
+                        <input
+                            id="cModelo"
+                            class="form-control">
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <label>Año</label>
+
+                        <input
+                            id="cAnio"
+                            type="number"
+                            class="form-control"
+                            value="${anio}">
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <label>Motor</label>
+
+                        <input
+                            id="cMotor"
+                            class="form-control"
+                            value="${motor}">
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+
+                        <button
+                            class="btn btn-success w-100"
+                            onclick="guardarCompatibilidad()">
+
+                            Guardar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+function guardarCompatibilidad(){
+
+    const marca = document.getElementById("cMarca").value;
+    const modelo = document.getElementById("cModelo").value;
+    const anio = document.getElementById("cAnio").value;
+    const motor = document.getElementById("cMotor").value;
+
+    if(marca=="" || modelo=="")
+        return;
+
+    compatibilidades.push({
+
+        marca,
+        modelo,
+        anio,
+        motor
+
+    });
+
+    actualizarTabla();
+
+    document.getElementById("formCompatibilidad").innerHTML = "";
+
+}
+
+function actualizarTabla(){
+
+    const tabla = document.getElementById("tablaCompatibilidades");
+    const hidden = document.getElementById("inputsCompatibilidades");
+
+    tabla.innerHTML = "";
+    hidden.innerHTML = "";
+
+    if(compatibilidades.length==0){
+
+        tabla.innerHTML=`
+
+        <tr id="filaVacia">
+
+            <td colspan="5" class="text-center text-secondary">
+
+                No se han agregado compatibilidades.
+
+            </td>
+
+        </tr>
+
+        `;
+
+        return;
+
+    }
+
+    compatibilidades.forEach((c,index)=>{
+
+        tabla.innerHTML += `
+
+        <tr>
+
+            <td>${c.marca}</td>
+
+            <td>${c.modelo}</td>
+
+            <td>${c.anio}</td>
+
+            <td>${c.motor}</td>
+
+            <td>
+
+                <button
+                    type="button"
+                    class="btn btn-warning btn-sm me-1"
+                    onclick="editarCompatibilidad(${index})">
+
+                    <i class="bi bi-pencil-fill"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    onclick="eliminarCompatibilidad(${index})">
+
+                    <i class="bi bi-trash-fill"></i>
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+        hidden.innerHTML += `
+
+<input type="hidden"
+name="compatibilidades"
+value='${JSON.stringify(c)}'>
+
+`;
+
+    });
+
+}
+
+function eliminarCompatibilidad(index){
+
+    compatibilidades.splice(index,1);
+
+    actualizarTabla();
+
+}
+
+function editarCompatibilidad(index){
+
+    const c = compatibilidades[index];
+
+    document.getElementById("formCompatibilidad").innerHTML = `
+
+    <div class="card bg-dark border-warning mb-3">
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3">
+
+                    <label>Marca</label>
+
+                    <input
+                        id="cMarca"
+                        class="form-control"
+                        value="${c.marca}">
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <label>Modelo</label>
+
+                    <input
+                        id="cModelo"
+                        class="form-control"
+                        value="${c.modelo}">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <label>Año</label>
+
+                    <input
+                        id="cAnio"
+                        class="form-control"
+                        value="${c.anio}">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <label>Motor</label>
+
+                    <input
+                        id="cMotor"
+                        class="form-control"
+                        value="${c.motor}">
+
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+
+                    <button
+                        class="btn btn-warning w-100"
+                        onclick="guardarEdicion(${index})">
+
+                        Guardar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+function guardarEdicion(index){
+
+    compatibilidades[index]={
+
+        marca:document.getElementById("cMarca").value,
+
+        modelo:document.getElementById("cModelo").value,
+
+        anio:document.getElementById("cAnio").value,
+
+        motor:document.getElementById("cMotor").value
+
+    };
+
+    actualizarTabla();
+
+    document.getElementById("formCompatibilidad").innerHTML="";
+
+}
+
+</script>
+{% endblock %}

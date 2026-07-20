@@ -1,0 +1,652 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<div class="container-fluid">
+
+    <!-- ENCABEZADO -->
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+
+            <h1 class="fw-bold display-4 mb-2">
+                Dashboard
+            </h1>
+
+            <p class="text-secondary fs-5">
+                Resumen general del inventario
+            </p>
+
+        </div>
+
+        <a href="/agregar"
+           class="btn btn-success btn-lg px-4 py-3">
+
+            <i class="bi bi-plus-lg"></i>
+
+            Agregar Computadora
+
+        </a>
+
+    </div>
+
+    <!-- TARJETAS -->
+
+    <div class="row g-4">
+
+        <!-- EN STOCK -->
+
+        <div class="col-xl-3 col-lg-6">
+
+            <div class="card bg-dark text-white shadow-lg h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="icon-box bg-success-subtle text-success me-3">
+
+                            <i class="bi bi-box-seam-fill fs-2"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h5 class="text-success fw-bold mb-1">
+
+                                En Stock
+
+                            </h5>
+
+                            <small class="text-secondary">
+
+                                Computadoras disponibles
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <h1 class="fw-bold display-4 text-success">
+
+                        {{ stock }}
+
+                    </h1>
+
+                    <div style="height:80px;" class="mt-3">
+
+                        <canvas id="graficaStock"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- VENDIDAS -->
+
+        <div class="col-xl-3 col-lg-6">
+
+            <div class="card bg-dark text-white shadow-lg h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="icon-box bg-danger-subtle text-danger me-3">
+
+                            <i class="bi bi-cart-fill fs-2"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h5 class="text-danger fw-bold mb-1">
+
+                                Vendidas
+
+                            </h5>
+
+                            <small class="text-secondary">
+
+                                Computadoras vendidas
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <h1 class="fw-bold display-4 text-danger">
+
+                        {{ vendidas }}
+
+                    </h1>
+
+                    <div style="height:80px;" class="mt-3">
+
+                        <canvas id="graficaVendidas"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- VALOR INVENTARIO -->
+
+        <div class="col-xl-3 col-lg-6">
+
+            <div class="card bg-dark text-white shadow-lg h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="icon-box bg-primary-subtle text-primary me-3">
+
+                            <i class="bi bi-currency-dollar fs-2"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h5 class="text-primary fw-bold mb-1">
+
+
+                                Valor Inventario
+
+                            </h5>
+
+                            <small class="text-secondary">
+
+                                Valor total del inventario
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <h1 class="fw-bold text-primary">
+
+                        ${{ "{:,.0f}".format(valor_inventario) }}
+
+                    </h1>
+
+                    <div style="height:80px;" class="mt-3">
+
+                        <canvas id="graficaValor"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL -->
+
+        <div class="col-xl-3 col-lg-6">
+
+            <div class="card bg-dark text-white shadow-lg h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="icon-box bg-warning-subtle text-warning me-3">
+
+                            <i class="bi bi-pc-display fs-2"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h5 class="text-warning fw-bold mb-1">
+
+                                Total Computadoras
+
+                            </h5>
+
+                            <small class="text-secondary">
+
+                                Equipos registrados
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <h1 class="fw-bold display-4 text-warning">
+
+                        {{ total_computadoras }}
+
+                    </h1>
+
+                    <div style="height:80px;" class="mt-3">
+
+                        <canvas id="graficaTotal"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- SEGUNDA FILA -->
+
+    <div class="row g-4 mt-2">
+
+        <!-- ÚLTIMAS COMPUTADORAS -->
+
+<div class="col-lg-8">
+
+    <div class="card bg-dark text-white shadow-lg h-100">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="fw-bold mb-0">
+
+                        <i class="bi bi-clock-history me-2"></i>
+
+                    Últimas computadoras agregadas
+
+                </h4>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-dark table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Foto</th>
+
+                            <th>Número de Parte</th>
+
+                            <th>Marca</th>
+
+                            <th>Modelo</th>
+
+                            <th>Estado</th>
+
+                            <th>Año</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for computadora in ultimas %}
+
+                        <tr>
+
+                            <td>
+
+                                {% if computadora.foto %}
+
+                                <img
+                                    src="{{ computadora.foto }}"
+                                    width="60"
+                                    height="60"
+                                    style="object-fit:cover;border-radius:10px;">
+
+                                {% else %}
+
+                                <div
+                                    class="bg-secondary rounded"
+                                    style="width:60px;height:60px;">
+                                </div>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <strong>
+
+                                    {{ computadora.numero_parte }}
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                {{ computadora.marca }}
+
+                            </td>
+
+                            <td>
+
+                                {{ computadora.modelo }}
+
+                            </td>
+
+                            <td>
+
+                                {% if computadora.estado == "En Stock" %}
+
+                                <span class="badge bg-success">
+
+                                    En Stock
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    Vendida
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {{ computadora.anio }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- GRAFICA DE DONA -->
+
+        <div class="col-lg-4">
+
+            <div class="card bg-dark text-white shadow-lg h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="icon-box bg-secondary text-light me-3">
+
+                            <i class="bi bi-pie-chart-fill fs-2"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="fw-bold mb-0">
+
+                                Inventario
+
+                            </h3>
+
+                            <small class="text-secondary">
+
+                                Distribución general
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <canvas
+                        id="graficaPastel"
+                        style="max-height:320px;">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// ===============================
+// CONFIGURACIÓN GENERAL
+// ===============================
+
+const opcionesMini = {
+
+    responsive: true,
+
+    maintainAspectRatio: false,
+
+    plugins: {
+
+        legend: {
+            display: false
+        },
+
+        tooltip: {
+            enabled: false
+        }
+
+    },
+
+    scales: {
+
+        x: {
+            display: false
+        },
+
+        y: {
+            display: false
+        }
+
+    },
+
+    elements: {
+
+        point: {
+            radius: 0
+        },
+
+        line: {
+            tension: 0.45,
+            borderWidth: 3
+        }
+
+    }
+
+};
+
+// ===============================
+// FUNCIÓN PARA CREAR MINI GRÁFICAS
+// ===============================
+
+function crearMiniGrafica(id, color, valor){
+
+    const canvas = document.getElementById(id);
+
+    if(!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    const degradado = ctx.createLinearGradient(0,0,0,90);
+
+    degradado.addColorStop(0, color + "55");
+    degradado.addColorStop(1, color + "00");
+
+    new Chart(ctx,{
+
+        type:"line",
+
+        data:{
+
+            labels:["","","","","",""],
+
+            datasets:[{
+
+                data:[
+                    valor*0.82,
+                    valor*0.92,
+                    valor*0.88,
+                    valor,
+                    valor*0.95,
+                    valor
+                ],
+
+                borderColor:color,
+
+                backgroundColor:degradado,
+
+                fill:true,
+
+                pointRadius:0,
+
+                borderWidth:3,
+
+                tension:.45
+
+            }]
+
+        },
+
+        options:opcionesMini
+
+    });
+
+}
+
+// ===============================
+// MINI GRÁFICAS
+// ===============================
+
+crearMiniGrafica(
+    "graficaStock",
+    "#22c55e",
+    {{ stock }}
+);
+
+crearMiniGrafica(
+    "graficaVendidas",
+    "#ef4444",
+    {{ vendidas }}
+);
+
+crearMiniGrafica(
+    "graficaValor",
+    "#3b82f6",
+    {{ valor_inventario }}
+);
+
+crearMiniGrafica(
+    "graficaTotal",
+    "#eab308",
+    {{ total_computadoras }}
+);
+
+// ===============================
+// GRÁFICA DE DONA
+// ===============================
+
+new Chart(
+
+    document.getElementById("graficaPastel"),
+
+    {
+
+        type:"doughnut",
+
+        data:{
+
+            labels:[
+                "En Stock",
+                "Vendidas"
+            ],
+
+            datasets:[{
+
+                data:[
+                    {{ stock }},
+                    {{ vendidas }}
+                ],
+
+                backgroundColor:[
+                    "#22c55e",
+                    "#ef4444"
+                ],
+
+                borderWidth:0,
+
+                hoverOffset:8
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            cutout:"70%",
+
+            plugins:{
+
+                legend:{
+
+                    position:"bottom",
+
+                    labels:{
+
+                        color:"white",
+
+                        padding:20,
+
+                        font:{
+                            size:14
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+</script>
+
+</div>
+
+{% endblock %}

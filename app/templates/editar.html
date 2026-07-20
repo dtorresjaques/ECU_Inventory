@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<h1>Editar Computadora</h1>
+
+<hr>
+
+<form action="/editar/{{ computadora.id }}" method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label>Número de Parte</label>
+        <input
+            type="text"
+            name="numero_parte"
+            class="form-control"
+            value="{{ computadora.numero_parte }}"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label>Marca</label>
+        <input
+            type="text"
+            name="marca"
+            class="form-control"
+            value="{{ computadora.marca }}"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label>Modelo</label>
+        <input
+            type="text"
+            name="modelo"
+            class="form-control"
+            value="{{ computadora.modelo }}"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label>Año</label>
+        <input
+            type="number"
+            name="anio"
+            class="form-control"
+            value="{{ computadora.anio }}"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label>Motor</label>
+        <input
+            type="text"
+            name="motor"
+            class="form-control"
+            value="{{ computadora.motor }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Precio de Venta</label>
+        <input
+            type="number"
+            step="0.01"
+            name="precio_venta"
+            class="form-control"
+            value="{{ computadora.precio_venta }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Observaciones</label>
+        <textarea
+            name="observaciones"
+            class="form-control"
+            rows="4">{{ computadora.observaciones }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Cambiar Foto (opcional)</label>
+        <input
+            type="file"
+            name="foto"
+            class="form-control"
+            accept="image/*">
+    </div>
+
+    <button class="btn btn-primary">
+        💾 Guardar Cambios
+    </button>
+
+    <a href="/computadora/{{ computadora.id }}" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

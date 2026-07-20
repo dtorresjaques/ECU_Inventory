@@ -1,0 +1,212 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<div class="reportes">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+
+            <h1 class="mb-0">
+                <i class="bi bi-bar-chart-fill"></i>
+                Reportes
+            </h1>
+
+            <p class="text-secondary mb-0">
+                Resumen general del sistema
+            </p>
+
+        </div>
+
+        <a
+            href="/exportar_excel"
+            class="btn btn-success me-4">
+
+            <i class="bi bi-file-earmark-excel-fill"></i>
+            Exportar a Excel
+
+        </a>
+
+    </div>
+
+<div class="row g-3 mt-2">
+
+    <div class="col-md-4">
+
+        <div class="card bg-dark text-white">
+
+            <div class="card-body">
+
+                <h5 class="text-success">
+                    <i class="bi bi-box-seam-fill"></i>
+                    En Stock
+                </h5>
+
+                <h2>{{ stock }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-dark text-white">
+
+            <div class="card-body">
+
+                <h5 class="text-danger">
+                    <i class="bi bi-cart-fill"></i>
+                    Vendidas
+                </h5>
+
+                <h2>{{ vendidas }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-dark text-white">
+
+            <div class="card-body">
+
+                <h5 class="text-warning">
+                    <i class="bi bi-trash3-fill"></i>
+                    Eliminadas
+                </h5>
+
+                <h2>{{ eliminadas }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card bg-dark text-white">
+
+            <div class="card-body">
+
+                <h5 class="text-primary">
+                    <i class="bi bi-currency-dollar"></i>
+                    Valor del Inventario
+                </h5>
+
+                <h2>${{ "{:,.0f}".format(valor_inventario) }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card bg-dark text-white">
+
+            <div class="card-body">
+
+                <h5 class="text-success">
+                    <i class="bi bi-cash-stack"></i>
+                    Total Vendido
+                </h5>
+
+                <h2>${{ "{:,.0f}".format(total_vendido) }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-3">
+
+<h3 class="display-6 mt-1 mb-3">
+    <i class="bi bi-pie-chart-fill"></i>
+    Resumen Gráfico
+</h3>
+
+<div class="card bg-dark text-white mt-3">
+
+    <div class="card-body">
+
+        <canvas id="graficaInventario" style="max-height:320px;"></canvas>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById("graficaInventario");
+
+new Chart(ctx, {
+
+    type: "pie",
+
+    data: {
+
+        labels: [
+            "En Stock",
+            "Vendidas",
+            "Eliminadas"
+        ],
+
+        datasets: [{
+
+            data: [
+                {{ stock }},
+                {{ vendidas }},
+                {{ eliminadas }}
+            ],
+
+            backgroundColor: [
+                "#22c55e",
+                "#ef4444",
+                "#f59e0b"
+            ],
+
+            borderWidth: 0
+
+        }]
+
+    },
+
+    options: {
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+
+                    color: "white",
+                    font: {
+                        size: 14
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+</div>
+{% endblock %}

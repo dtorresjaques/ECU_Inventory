@@ -1,0 +1,203 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<h1>Inventario</h1>
+
+<form action="/inventario" method="get" class="card p-3 mb-4">
+
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <label class="form-label">Marca</label>
+
+            <select class="form-select" id="marca" name="marca">
+                <option value="">Seleccione...</option>
+            </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <label class="form-label">Modelo</label>
+
+            <select class="form-select" id="modelo" name="modelo" disabled>
+                <option value="">Seleccione...</option>
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <label class="form-label">Año</label>
+
+            <select class="form-select" id="anio" name="anio" disabled>
+                <option value="">Seleccione...</option>
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <label class="form-label">Motor</label>
+
+            <select class="form-select" id="motor" name="motor" disabled>
+                <option value="">Seleccione...</option>
+            </select>
+
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+
+            <button class="btn btn-primary w-100">
+                🔍 Buscar
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+
+
+<table class="table table-dark table-striped table-hover">
+
+    <thead>
+
+        <tr>
+
+            <th>Número de Parte</th>
+
+            <th>Marca</th>
+
+            <th>Modelo</th>
+
+            <th>Año</th>
+
+            <th>Tipo</th>
+
+            <th>Estado</th>
+
+            <th>Acciones</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody id="tablaInventario">
+
+    {% for computadora in computadoras %}
+
+    <tr class="fila-computadora" data-id="{{ computadora.id }}">
+
+        <td>{{ computadora.numero_parte }}</td>
+
+        <td>{{ computadora.marca }}</td>
+
+        <td>{{ computadora.modelo }}</td>
+
+        <td>{{ computadora.anio }}</td>
+
+        <td>
+
+            {% if computadora.tipo == "Motor" %}
+
+                <span class="badge bg-primary">
+
+                    🚗 Motor
+
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-warning text-dark">
+
+                    ⚙️ Transmisión
+
+                </span>
+
+            {% endif %}
+
+        </td>
+
+    <td>
+
+        <span class="badge bg-success">
+
+            {{ computadora.estado }}
+
+        </span>
+
+    </td>
+
+    <td>
+        <div class="d-flex gap-2">
+
+            <a
+                href="/eliminar/{{ computadora.id }}"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('¿Deseas enviar esta computadora a eliminadas?')">
+
+                🗑️
+
+            </a>
+
+        </div>
+
+    </td>
+    </tr>
+    
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+<script>
+
+// Abrir detalles al hacer clic en la fila
+document.querySelectorAll(".fila-computadora").forEach(fila => {
+
+    fila.addEventListener("click", function(e){
+
+        // Si se hizo clic en el botón de eliminar, no abrir detalles
+        if(e.target.closest(".btn")){
+            return;
+        }
+
+        window.location.href = "/computadora/" + fila.dataset.id;
+
+    });
+
+});
+
+<script>
+
+async function cargarMarcas(){
+
+    const respuesta = await fetch("/api/marcas");
+    const marcas = await respuesta.json();
+
+    console.log(marcas);
+
+    const selectMarca = document.getElementById("marca");
+
+    marcas.forEach(marca => {
+
+        const opcion = document.createElement("option");
+        opcion.value = marca;
+        opcion.textContent = marca;
+
+        selectMarca.appendChild(opcion);
+
+    });
+
+}
+
+cargarMarcas();
+
+</script>
+
+{% endblock %}
